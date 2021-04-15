@@ -212,5 +212,3 @@ We can't start capturing verbs yet because you most likely don't have the sound 
    ```sudo kernelstub -d 
    sudo kernelstub -d "pci-stub.ids=8086:a348 iommu=pt intel_iommu=on"
    ```
-
-If you have any problems whatsoever, please leave a comment and I will do my best to help you address them.
