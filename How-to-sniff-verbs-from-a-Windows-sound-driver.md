@@ -13,7 +13,7 @@ Before we can capture any output from the sound driver, we first need to get a w
 
    ```
    sudo apt update
-   sudo apt install git qemu-utils build-essential build-dep
+   sudo apt install git qemu qemu-utils build-essential build-dep
    ```
 
 3. Clone the custom QEMU build created by @jcs.
@@ -34,7 +34,7 @@ Before we can capture any output from the sound driver, we first need to get a w
    ```
    cd ..
    cp qemu/x86_64-softmmu/qemu-system-x86_64 .
-   rm -rf qemu
+   rm -rf ./qemu
    ```
 
 6. Create a new virtual disk for your Windows installation.
@@ -48,7 +48,7 @@ Before we can capture any output from the sound driver, we first need to get a w
 8. Install Windows 10 using the following command:
 
    ```
-   ./qemu-system-x86_64 -enable-kvm -hda win10.img -cdrom win10.iso -m 4G
+   ./qemu-system-x86_64 -enable-kvm -hda win10.img -cdrom win10.iso -m 4G -smp 4
    ```
 
    **NOTE: If you do not wish to use a Microsoft account, disconnect your computer from the internet during the second stage of the install, then wait for Windows to prompt you to create a local account.**
@@ -192,7 +192,7 @@ We can't start capturing verbs yet because you most likely don't have the sound 
    sudo python3 realtek-verb-tools/applyverbs.py clean-verbs.txt -d
    ```
 
-   The -d flag puts a delay between each command and also shows the line number of each verb.
+   The -d flag puts a delay between the application of each verb, and also shows the line number of each verb.
 
 7. When you hear sound coming out of both speakers, press Ctrl-C in the terminal and note the line number. You can now make a copy of your "clean-verbs.txt" file called "necessary-verbs.txt" with only the verbs up until that line.
 
