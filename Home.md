@@ -1,1 +1,1 @@
-Welcome to the realtek-verb-tools wiki!
+If you're looking for a detailed tutorial on how to get Realtek amplifier coefficients from a Windows virtual machine, you can find it [here](https://github.com/ryanprescott/realtek-verb-tools/wiki/How-to-sniff-verbs-from-a-Windows-sound-driver).
