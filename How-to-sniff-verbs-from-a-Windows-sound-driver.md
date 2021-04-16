@@ -51,7 +51,7 @@ Before we can capture any output from the sound driver, we first need to get a w
    ```
    ./qemu-system-x86_64 -enable-kvm -hda win10.img -cdrom win10.iso -m 4G -smp 4
    ```
-   **NOTE: If Windows refuses to boot, you can grab older builds from [here](https://tb.rg-adguard.net/public.php). I've had success with Windows 10 1803.**
+   **NOTE: If Windows refuses to boot, you can grab older builds from [here](https://tb.rg-adguard.net/public.php). I've had success with Windows 10 1809.**
 
    **If you do not wish to use a Microsoft account, disconnect your computer from the internet during the second stage of the install, then wait for Windows to prompt you to create a local account.**
 
