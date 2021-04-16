@@ -28,6 +28,7 @@ Before we can capture any output from the sound driver, we first need to get a w
    cd qemu
    make -j$(nproc)
    ```
+   **NOTE: This step isn't always as easy as running `make`. You may need to run ./configure first with some flags specific to your Linux distro.**
 
 5. Copy the QEMU binary into your working directory and delete the QEMU source directory.
 
@@ -50,8 +51,9 @@ Before we can capture any output from the sound driver, we first need to get a w
    ```
    ./qemu-system-x86_64 -enable-kvm -hda win10.img -cdrom win10.iso -m 4G -smp 4
    ```
+   **NOTE: If Windows refuses to boot, you can grab older builds from [here](https://tb.rg-adguard.net/public.php). I've had success with Windows 10 1803.**
 
-   **NOTE: If you do not wish to use a Microsoft account, disconnect your computer from the internet during the second stage of the install, then wait for Windows to prompt you to create a local account.**
+   **If you do not wish to use a Microsoft account, disconnect your computer from the internet during the second stage of the install, then wait for Windows to prompt you to create a local account.**
 
 9. After you have verified that installation was successful and you have a working Windows 10 virtual machine, power down the virtual machine.
 
