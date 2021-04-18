@@ -1,3 +1,5 @@
+**If you have trouble with any of these steps, check the bottom of this article for the Troubleshooting section.**
+
 ## **Building the virtual Windows environment**
 
 Before we can capture any output from the sound driver, we first need to get a working Windows 10 environment built.
@@ -149,13 +151,6 @@ We now need to set up your computer to pass the sound device through to the virt
    ./startvm.sh
    ```
 
-   **NOTE: If your virtual machine won't boot and you get an error similar to the following:**
-   ```
-   qemu-system-x86_64: -device vfio-pci,host=0000:00:1f.3,x-no-mmap=true: vfio error: 0000:00:1f.3: group 12 is not viable
-   Please ensure all devices within the iommu_group are bound to their vfio bus driver.
-   ```
-   **You need to bind the rest of the devices in the IOMMU group to the VFIO driver. Figure out which devices are in the same group as your sound card by running `lspci -nn | grep 00\:xx` where "xx" is the device number (e.g. 1f for device 00:1f:3). Take note of those devices and bind them the same way you bound the sound card with vfio-bind.sh. You won't need to modify your kernel parameters or the VM start script for this.**
-
 We can't start capturing verbs yet because you most likely don't have the sound drivers installed for your sound card. Inside the virtual machine, go online and download and install the sound drivers. Reboot the virtual machine and ensure that you are able to hear sound from both speakers. When you know the sound is working, shut the virtual machine down.
 
 4. We can now start capturing the verbs. Start the virtual machine and write the output to a file:
@@ -221,3 +216,20 @@ We can't start capturing verbs yet because you most likely don't have the sound 
    ```sudo kernelstub -d 
    sudo kernelstub -d "pci-stub.ids=8086:a348 iommu=pt intel_iommu=on"
    ```
+
+## Troubleshooting
+
+### Problem
+You receive an error similar to the following:
+```
+qemu-system-x86_64: -device vfio-pci,host=0000:00:1f.3,x-no-mmap=true: vfio error: 0000:00:1f.3: group 12 is not viable
+Please ensure all devices within the iommu_group are bound to their vfio bus driver.
+```
+### Solution
+You need to bind a few more devices with vfio-bind.sh.
+
+Figure out which devices are in the same group as your sound card by running `lspci -nn | grep 00\:xx`, where "xx" is the device number (e.g. 1f for device 00:1f:3). Take note of those devices and bind them the same way you bound the sound card with vfio-bind.sh. For example:
+```
+sudo ./vfio-bind.sh 0000:00:1f.0 0000:00:1f.4 0000:00:1f.5
+```
+**Do not bind the sound card again.** This will cause errors and you will need to reboot the machine.
