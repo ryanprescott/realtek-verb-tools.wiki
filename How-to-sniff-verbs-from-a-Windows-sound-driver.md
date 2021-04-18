@@ -25,6 +25,7 @@ Before we can capture any output from the sound driver, we first need to get a w
    ```
 
 4. Build QEMU from source.
+
    **NOTE: Your mileage may vary on this step. This is a basic example that may need to be tailored to your specific build environment. Open an issue and describe the errors you receive if any, and I can help you through this and add it to my troubleshooting section.**
 
    ```
