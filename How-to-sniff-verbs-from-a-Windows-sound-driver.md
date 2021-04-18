@@ -28,6 +28,7 @@ Before we can capture any output from the sound driver, we first need to get a w
 
    ```
    cd qemu
+   ./configure
    make -j$(nproc)
    ```
    **NOTE: This step isn't always as easy as running `make`. You may need to run ./configure first with some flags specific to your Linux distro.**
