@@ -25,14 +25,13 @@ Before we can capture any output from the sound driver, we first need to get a w
    ```
 
 4. Build QEMU from source.
+   **NOTE: Your mileage may vary on this step. This is a basic example that may need to be tailored to your specific build environment. Open an issue and describe the errors you receive if any, and I can help you through this and add it to my troubleshooting section.**
 
    ```
    cd qemu
    ./configure
    make -j$(nproc)
    ```
-   **NOTE: This step isn't always as easy as running `make`. You may need to run ./configure first with some flags specific to your Linux distro.**
-
 5. Copy the QEMU binary into your working directory and delete the QEMU source directory.
 
    ```
